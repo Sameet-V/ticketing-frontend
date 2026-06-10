@@ -1,3 +1,5 @@
-export default function Badge({ label, type }) {
-  return <span className={`badge ${type}`}>{label}</span>;
+export default function Badge({ label, type = "" }) {
+  const className = ["badge", type].filter(Boolean).join(" ");
+
+  return <span className={className}>{label}</span>;
 }

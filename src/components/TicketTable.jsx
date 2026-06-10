@@ -1,6 +1,13 @@
 import Badge from "./Badge";
 
 export default function TicketTable({ tickets, onSelectTicket, onAskAI }) {
+  function handleRowKeyDown(event, ticket) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelectTicket(ticket);
+    }
+  }
+
   return (
     <div className="table-card">
       <table>
@@ -19,7 +26,13 @@ export default function TicketTable({ tickets, onSelectTicket, onAskAI }) {
 
         <tbody>
           {tickets.map((ticket) => (
-            <tr key={ticket.id} onClick={() => onSelectTicket(ticket)}>
+            <tr
+              key={ticket.id}
+              tabIndex={0}
+              onClick={() => onSelectTicket(ticket)}
+              onKeyDown={(event) => handleRowKeyDown(event, ticket)}
+              aria-label={`Open ticket ${ticket.id}: ${ticket.subject}`}
+            >
               <td>{ticket.id}</td>
 
               <td>
@@ -58,17 +71,25 @@ export default function TicketTable({ tickets, onSelectTicket, onAskAI }) {
 
               <td>
                 <button
+                  type="button"
                   className="ai-row-button"
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  onClick={(event) => {
+                    event.stopPropagation();
                     onAskAI(ticket);
                   }}
+                  onKeyDown={(event) => event.stopPropagation()}
                 >
                   Ask AI
                 </button>
               </td>
             </tr>
           ))}
+
+          {tickets.length === 0 && (
+            <tr>
+              <td colSpan="8">No tickets match the current filters.</td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>
