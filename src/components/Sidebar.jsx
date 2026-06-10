@@ -4,6 +4,7 @@ const NAV_ITEMS = [
   "Queues",
   "Users",
   "Reports",
+  "My Profile",
   "Settings",
 ];
 
@@ -17,15 +18,15 @@ export default function Sidebar({ activePage, onChangePage }) {
           const isActive = activePage === item;
 
           return (
-          <button
-            type="button"
-            key={item}
-            className={isActive ? "active" : ""}
-            onClick={() => onChangePage(item)}
-            aria-current={isActive ? "page" : undefined}
-          >
-            {item}
-          </button>
+            <button
+              type="button"
+              key={item}
+              className={isActive ? "active" : ""}
+              onClick={() => onChangePage(item)}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {item}
+            </button>
           );
         })}
       </nav>

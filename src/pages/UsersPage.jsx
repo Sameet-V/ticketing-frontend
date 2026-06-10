@@ -15,7 +15,7 @@ export default function UsersPage() {
 
         <div className="simple-list">
           <div>
-            <strong>Aanya</strong>
+            <strong>Ajay</strong>
             <p>Role: Agent | Status: Available | Queue: Account Queue</p>
           </div>
 

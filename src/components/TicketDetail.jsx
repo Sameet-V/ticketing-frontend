@@ -3,7 +3,7 @@ import Badge from "./Badge";
 const CATEGORIES = ["Account", "Billing", "Technical", "General"];
 const PRIORITIES = ["Critical", "High", "Medium", "Low"];
 const STATUSES = ["Open", "Pending", "Resolved", "Escalated"];
-const AGENTS = ["Aanya", "Rahul", "Priya", "Unassigned"];
+const AGENTS = ["Ajay", "Rahul", "Priya", "Unassigned"];
 const QUEUES = [
   "Account Queue",
   "Billing Queue",

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { mockTickets } from "../data/mockTickets";
 import TicketTable from "../components/TicketTable";
 import TicketDetail from "../components/TicketDetail";
 import ChatbotPanel from "../components/ChatbotPanel";
@@ -25,9 +24,12 @@ function getCurrentDateTime() {
   )} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 
-export default function TicketsPage() {
-  const [tickets, setTickets] = useState(mockTickets);
-  const [selectedTicket, setSelectedTicket] = useState(null);
+export default function TicketsPage({
+  tickets,
+  setTickets,
+  selectedTicket,
+  setSelectedTicket,
+}) {
   const [isCreatingTicket, setIsCreatingTicket] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL_STATUSES);
